@@ -1,4 +1,4 @@
-import { CalendarDays, Phone } from "lucide-react";
+import { CalendarDays, Phone, ShoppingBag } from "lucide-react";
 import { contact } from "@/data/site";
 import { Button, buttonClassName } from "./ui";
 import ReserveButton from "./reservation/ReserveButton";
@@ -7,6 +7,8 @@ export default function CtaBanner() {
   return (
     <section id="reserve" className="mx-auto mt-6 w-full max-w-[1240px] px-4 sm:px-5">
       <div className="relative flex flex-wrap items-center gap-10 overflow-hidden rounded-t-xl bg-forest-dark px-6 py-8 sm:px-14">
+        
+        {/* Decorative SVG */}
         <svg
           width="90"
           height="80"
@@ -24,26 +26,39 @@ export default function CtaBanner() {
 
         <div className="flex-[1_1_280px]">
           <h2 className="mb-3 font-serif text-[28px] leading-[1.2] text-parchment">
-            Good Food Brings
+            Craving a Late-Night
             <br />
-            People Together
+            Bite?
           </h2>
           <p className="text-[13px] leading-[1.7] text-[#dcd6c6]">
-            Reserve your table now and enjoy a delightful dining experience with your loved ones.
+            Whether you want to reserve a table on our balcony or order our famous Beef BBQ Sandwich directly to your door, we are open until 1:00 AM.
           </p>
         </div>
 
-        <div className="relative z-10 flex flex-wrap gap-5">
+        <div className="relative z-10 flex flex-wrap gap-4 mt-4 sm:mt-0">
+          {/* WhatsApp Button - Fixed Visibility */}
+          <a
+            href="https://wa.me/254756600600?text=Hi%20Crave%20Kenya,%20I'd%20like%20to%20place%20an%20order."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 rounded-md bg-[#25D366] px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#20bd5a]"
+          >
+            <ShoppingBag size={18} aria-hidden="true" />
+            Order Online
+          </a>
+
           <ReserveButton className={buttonClassName("light")}>
             <CalendarDays size={16} className="text-clay" aria-hidden="true" />
             Reserve a Table
           </ReserveButton>
+          
           <Button href={contact.phoneHref} variant="outline-light">
             <Phone size={16} className="fill-current" aria-hidden="true" />
-            Call Us: {contact.phoneDisplay}
+            Call Us
           </Button>
         </div>
 
+        {/* Bottom Right Decorative SVG */}
         <svg
           className="absolute right-2.5 bottom-1.5 stroke-gold opacity-55"
           width="70"

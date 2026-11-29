@@ -1,19 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fbf7f1;
-  --color-sand: #f2ece0;
-  --color-line: #ece3d4;
-  --color-forest: #2f4a1e;
-  --color-forest-dark: #23381a;
-  --color-forest-deep: #1f3115;
-  --color-clay: #c4571b;
-  --color-gold: #c9a35b;
-  --color-gold-light: #e2b868;
-  --color-ink: #2b2b2b;
-  --color-muted: #555555;
-  --color-parchment: #f3ead7;
+  /* --- CRAVE KENYA BRAND COLORS --- */
+  /* Cream from the wall behind the cup */
+  --color-cream: #F9F6F0;
+  --color-sand: #EFECE6;
+  --color-line: #E5E0D8;
+  
+  /* Black from the CRAVE cup */
+  --color-forest: #1A1A1A;
+  --color-forest-dark: #000000;
+  --color-forest-deep: #111111;
+  
+  /* Gold accent */
+  --color-clay: #C4A46C;
+  --color-gold: #C4A46C;
+  --color-gold-light: #E6D3A8;
+  
+  /* Text colors */
+  --color-ink: #111111;
+  --color-muted: #6B7280;
+  --color-parchment: #F9F6F0;
 
+  /* --- CRAVE KENYA FONTS --- */
+  /* DM Serif is the elegant font that matches the "CRAVE" logo on the cup */
   --font-serif: var(--font-dm-serif), Georgia, serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
@@ -29,7 +39,6 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
-
 
 /* Reservation popup */
 @keyframes reserve-in {

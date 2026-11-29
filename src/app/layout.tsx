@@ -3,6 +3,9 @@ import { DM_Serif_Display, Poppins } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ReservationProvider from "@/components/reservation/ReservationProvider";
+import { CartProvider } from "@/components/CartContext";
+import FloatingCart from "@/components/FloatingCart";
+import EmailCapture from "@/components/EmailCapture";
 import "./globals.css";
 
 const dmSerif = DM_Serif_Display({
@@ -18,9 +21,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Kundeep Kitchen | Pure Veg, Pure Love",
+  title: "Crave Kenya | Restaurant in Kilimani, Nairobi",
   description:
-    "Kundeep Kitchen serves delicious pure vegetarian North Indian dishes crafted with love, tradition and the finest ingredients.",
+    "Experience the calm, relaxing atmosphere of Crave Kenya. Enjoy our famous Beef BBQ Sandwich, Grilled Steaks, and Passion Mojitos. Located in Zarafa Towers, Kilimani.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,11 +33,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${dmSerif.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ReservationProvider>
-          <Header />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </ReservationProvider>
+        <CartProvider>
+          <ReservationProvider>
+            <Header />
+            <div className="flex-1">{children}</div>
+            <Footer />
+            <FloatingCart />
+            <EmailCapture /> {/* <--- THIS WAS MISSING */}
+          </ReservationProvider>
+        </CartProvider>
       </body>
     </html>
   );

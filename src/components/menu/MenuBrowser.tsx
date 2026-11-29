@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Flame, Search, Sparkles, Star, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Flame, Search, Sparkles, Star, X, Plus } from "lucide-react";
 import { menu, tagLabels, type MenuItem, type MenuTag } from "@/data/menu";
-import VegMark from "./VegMark";
+import { useCart } from "@/components/CartContext";
 
 const tagStyles: Record<MenuTag, string> = {
   bestseller: "bg-[#fdf1dc] text-[#8a5a00]",
@@ -20,15 +20,17 @@ const tagIcons: Record<MenuTag, typeof Star> = {
   new: Sparkles,
 };
 
-const rupee = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const formatPrice = (n: number) => `KSh ${n.toLocaleString("en-KE")}`;
 
 function MenuRow({ item }: { item: MenuItem }) {
+  const { addItem } = useCart(); 
+
   return (
-    <li className="flex gap-3 border-b border-dashed border-[#e3dacb] py-5 sm:gap-4 last:border-b-0">
+    <li className="flex gap-3 border-b border-dashed border-[#e3dacb] py-5 sm:gap-4 last:border-b-0 group">
       {item.image && (
         <Image
           src={item.image}
-          alt=""
+          alt={item.name}
           width={600}
           height={660}
           sizes="(min-width: 640px) 88px, 64px"
@@ -37,17 +39,17 @@ function MenuRow({ item }: { item: MenuItem }) {
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-3">
-          <VegMark className="relative top-0.5" />
           <h3 className="text-[15px] font-medium text-ink">{item.name}</h3>
           <span
             aria-hidden="true"
             className="min-w-6 flex-1 translate-y-[-4px] border-b border-dotted border-[#cfc3ae]"
           />
-          <span className="font-serif text-lg text-forest">{rupee(item.price)}</span>
+          <span className="font-serif text-lg text-forest">{formatPrice(item.price)}</span>
         </div>
-        <p className="mt-1.5 pl-[26px] text-[13px] leading-relaxed text-muted">{item.description}</p>
-        {(item.tags?.length || item.priceNote) && (
-          <div className="mt-2.5 flex flex-wrap items-center gap-2 pl-[26px]">
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{item.description}</p>
+        
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {item.tags?.map((tag) => {
               const Icon = tagIcons[tag];
               return (
@@ -62,7 +64,16 @@ function MenuRow({ item }: { item: MenuItem }) {
             })}
             {item.priceNote && <span className="text-[11px] text-muted">{item.priceNote}</span>}
           </div>
-        )}
+          
+          <button
+            type="button"
+            onClick={() => addItem(item)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-[12px] font-semibold text-white transition-transform hover:scale-105 hover:bg-forest-dark"
+          >
+            <Plus size={14} />
+            Add
+          </button>
+        </div>
       </div>
     </li>
   );
@@ -91,8 +102,6 @@ export default function MenuBrowser() {
 
   const resultCount = filtered.reduce((n, c) => n + c.items.length, 0);
 
-  // Highlight the category currently in view: the last section whose top has passed
-  // under the sticky header + category bar (~150px), or the last one at the page bottom.
   useEffect(() => {
     const sections = filtered
       .map((c) => document.getElementById(c.id))
@@ -103,7 +112,6 @@ export default function MenuBrowser() {
     const update = () => {
       frame = 0;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      // A section counts as current once its top passes just below the sticky bars.
       const barBottom = navRef.current?.parentElement?.getBoundingClientRect().bottom ?? 150;
       let current = sections[0].id;
       for (const s of sections) {
@@ -122,7 +130,6 @@ export default function MenuBrowser() {
     };
   }, [filtered]);
 
-  // Show each arrow only when there are more categories hidden in that direction.
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
@@ -145,8 +152,6 @@ export default function MenuBrowser() {
     nav?.scrollBy({ left: direction * nav.clientWidth * 0.7, behavior: "smooth" });
   };
 
-  // Centre the active pill in the category bar. Scrolls the bar only — scrollIntoView
-  // would also scroll the page vertically.
   useEffect(() => {
     const nav = navRef.current;
     const pill = nav?.querySelector<HTMLElement>(`[data-cat="${active}"]`);
@@ -159,8 +164,7 @@ export default function MenuBrowser() {
   }, [active]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-8">
-      {/* Category bar sits just under the sticky site header */}
+    <div className="mx-auto w-full max-w-6xl px-4 pb-32 sm:px-8">
       <div className="sticky top-[var(--header-h,82px)] z-30 -mx-4 border-b border-line bg-cream/95 px-4 backdrop-blur sm:-mx-8 sm:px-8">
         <div className="relative">
           {canScroll.left && (
@@ -230,7 +234,7 @@ export default function MenuBrowser() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search dishes, e.g. paneer, naan, lassi…"
+            placeholder="Search dishes, e.g. steak, mojito, fries…"
             className="w-full rounded-full border border-[#d9cfbf] bg-white py-3 pr-11 pl-11 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/20 [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
@@ -260,7 +264,7 @@ export default function MenuBrowser() {
       </div>
 
       <p className="mt-4 flex items-center gap-2 text-xs text-muted" aria-live="polite">
-        <VegMark /> 100% pure vegetarian · {resultCount} {resultCount === 1 ? "dish" : "dishes"}
+        Showing {resultCount} {resultCount === 1 ? "dish" : "dishes"}
         {query && ` matching “${query.trim()}”`}
       </p>
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 import { reviews } from "@/data/site";
 import { SectionLabel } from "./ui";
 
@@ -39,7 +39,8 @@ export default function Reviews() {
       id="reviews"
       className="mx-auto flex w-full max-w-[1100px] flex-col items-center gap-6 pt-10 pb-6 sm:px-8 lg:px-10"
     >
-      <SectionLabel>What Our Guests Say</SectionLabel>
+      {/* Updated Heading to highlight the 4.8 rating */}
+      <SectionLabel>Rated 4.8 Stars by 2,500+ Guests</SectionLabel>
 
       <ul
         ref={trackRef}
@@ -48,7 +49,7 @@ export default function Reviews() {
       >
         {reviews.map((review) => (
           <li key={review.name} className="shrink-0 basis-[86%] snap-start sm:basis-[calc(50%-10px)] lg:basis-auto">
-            <figure className="flex h-full flex-col gap-5.5 rounded-xl border border-line bg-white px-6 py-7 sm:px-8 sm:py-7.5">
+            <figure className="flex h-full flex-col gap-5.5 rounded-xl border border-line bg-white px-6 py-7 sm:px-8 sm:py-7.5 shadow-sm hover:shadow-md transition-shadow">
               <div className="flex gap-4">
                 <span aria-hidden="true" className="font-serif text-5xl leading-[0.8] text-forest">
                   “
@@ -61,13 +62,13 @@ export default function Reviews() {
                   alt=""
                   width={100}
                   height={100}
-                  className="size-[50px] shrink-0 rounded-full object-cover"
+                  className="size-[50px] shrink-0 rounded-full object-cover bg-gray-200"
                 />
                 <div>
                   <p className="text-[13px] font-medium whitespace-nowrap">{review.name}</p>
-                  <div className="flex gap-0.5" role="img" aria-label="Rated 5 out of 5">
+                  <div className="flex gap-0.5 mt-0.5" role="img" aria-label="Rated 5 out of 5">
                     {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} size={14} className="fill-[#e2a82b] text-[#e2a82b]" aria-hidden="true" />
+                      <Star key={i} size={12} className="fill-[#e2a82b] text-[#e2a82b]" aria-hidden="true" />
                     ))}
                   </div>
                 </div>
@@ -94,6 +95,17 @@ export default function Reviews() {
           </button>
         ))}
       </div>
+
+      {/* NEW: Link to Google Maps to prove the reviews are real */}
+      <a
+        href="https://maps.google.com/?q=Crave+Kenya+Kilimani+Nairobi"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-sand"
+      >
+        <ExternalLink size={15} />
+        Read all 2,584 reviews on Google Maps
+      </a>
     </section>
   );
 }

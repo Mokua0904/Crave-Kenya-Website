@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, Menu, X } from "lucide-react";
+import { CalendarCheck, Menu, X, ShoppingBag } from "lucide-react";
 import { navLinks } from "@/data/site";
 import { Logo } from "./ui";
 import ReserveButton from "./reservation/ReserveButton";
@@ -14,8 +14,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
-  // Publish the header's live height as --header-h so other sticky bars and anchor
-  // scrolling can sit right below it at every screen size.
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -27,7 +25,6 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
-  // Close the mobile menu if the screen grows past the desktop breakpoint.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1280px)");
     const onChange = () => desktop.matches && setOpen(false);
@@ -51,15 +48,11 @@ export default function Header() {
     >
       <div
         className={`relative mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-4 transition-[padding] duration-300 sm:px-8 lg:px-12 ${
-          scrolled ? "py-2.5" : "py-4 sm:py-6"
+          scrolled ? "py-3" : "py-4 sm:py-6"
         }`}
       >
-        {/* Height shrinks with the scale so the bar itself gets shorter, not just the logo */}
-        <div
-          className={`flex origin-left items-center transition-[height,transform] duration-300 ${
-            scrolled ? "h-[52px] scale-[0.82] sm:h-[62px] sm:scale-[0.78]" : "h-16 scale-100 sm:h-20"
-          }`}
-        >
+        {/* Removed the scale animation here to stop text from looking blurry */}
+        <div className="flex shrink-0 items-center">
           <Logo />
         </div>
 
@@ -76,11 +69,20 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          
+          <a
+            href="/menu"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#25D366] px-4 py-3 text-[13px] whitespace-nowrap font-bold text-white shadow-md transition-transform hover:scale-105 hover:bg-[#20bd5a]"
+          >
+            <ShoppingBag size={15} aria-hidden="true" />
+            Order Online
+          </a>
+
           <ReserveButton
             className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-forest px-4 py-3 text-[13px] whitespace-nowrap font-medium text-white transition-colors hover:bg-forest-dark"
           >
             <CalendarCheck size={15} aria-hidden="true" />
-            Reserve a Table
+            Reserve
           </ReserveButton>
         </nav>
 
@@ -114,9 +116,19 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            
+            <a
+              href="/menu"
+              onClick={() => setOpen(false)}
+              className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-md hover:bg-[#20bd5a]"
+            >
+              <ShoppingBag size={16} aria-hidden="true" />
+              Order Online
+            </a>
+
             <ReserveButton
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-forest px-4 py-3 text-sm font-medium text-white"
+              className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-forest px-4 py-3 text-sm font-medium text-white"
             >
               <CalendarCheck size={16} aria-hidden="true" />
               Reserve a Table

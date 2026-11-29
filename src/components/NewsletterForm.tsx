@@ -8,12 +8,13 @@ export default function NewsletterForm() {
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO: connect to a newsletter provider (e.g. Formspree, Mailchimp).
+    // TODO: For production, connect this to a real provider (e.g., Formspree, Mailchimp) 
+    // so the Crave Kenya management actually receives these emails.
     setSubmitted(true);
   }
 
   if (submitted) {
-    return <p className="text-sm text-gold-light">Thank you for subscribing!</p>;
+    return <p className="text-sm text-gold-light">Thanks! Keep an eye on your inbox for exclusive offers.</p>;
   }
 
   return (
@@ -25,7 +26,7 @@ export default function NewsletterForm() {
         id="newsletter-email"
         type="email"
         required
-        placeholder="Enter your email"
+        placeholder="Email for exclusive offers"
         className="min-w-0 flex-1 px-3.5 py-3.5 text-[13px] text-ink outline-none placeholder:text-[#777]"
       />
       <button

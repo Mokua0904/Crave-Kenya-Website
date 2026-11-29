@@ -66,7 +66,7 @@ export function Button({ variant = "solid", className = "", ...props }: ButtonPr
   return <Link className={buttonClassName(variant, className)} {...props} />;
 }
 
-/** The circular "K" emblem from the brand logo. */
+/** The circular "C" emblem matching the Crave coffee cup branding. */
 export function Emblem({ size = 68, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
@@ -75,23 +75,22 @@ export function Emblem({ size = 68, className = "" }: { size?: number; className
       height={size}
       viewBox="0 0 68 68"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
       aria-hidden="true"
     >
-      <circle cx="34" cy="34" r="20" />
-      <circle cx="34" cy="34" r="24" strokeDasharray="2 3" />
-      <path d="M34 4l5 8h-10zM34 64l5-8h-10zM4 34l8 5v-10zM64 34l-8 5v-10zM13 13l9 3-6 6zM55 55l-9-3 6-6zM55 13l-3 9-6-6zM13 55l3-9 6 6z" />
+      {/* Solid black circle */}
+      <circle cx="34" cy="34" r="32" fill="#1A1A1A" />
+      {/* White inner dashed ring */}
+      <circle cx="34" cy="34" r="28" stroke="white" strokeWidth="1.5" strokeDasharray="3 3" />
+      {/* White C */}
       <text
         x="34"
-        y="41"
+        y="43"
         textAnchor="middle"
         fontFamily="var(--font-dm-serif), serif"
-        fontSize="20"
-        fill="currentColor"
-        stroke="none"
+        fontSize="28"
+        fill="white"
       >
-        K
+        C
       </text>
     </svg>
   );
@@ -100,32 +99,32 @@ export function Emblem({ size = 68, className = "" }: { size?: number; className
 export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
   const onDark = variant === "dark";
   return (
-    <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Kundeep Kitchen home">
+    <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Crave Kenya home">
       <Emblem
         size={onDark ? 54 : 68}
-        className={`text-gold ${onDark ? "" : "size-[50px] sm:size-[68px]"}`}
+        className={`${onDark ? "" : "size-[50px] sm:size-[68px]"}`}
       />
       <span className="flex flex-col leading-none whitespace-nowrap">
         <span
-          className={`font-serif ${
+          className={`font-serif tracking-wider ${
             onDark ? "text-[32px] text-parchment" : "text-[30px] text-forest sm:text-[40px]"
           }`}
         >
-          Kundeep
+          CRAVE
         </span>
         <span
           className={`mt-1 tracking-[0.32em] ${
             onDark ? "text-[13px] text-gold-light" : "text-[13px] text-clay sm:text-[17px]"
           }`}
         >
-          {onDark ? "KITCHEN" : "— KITCHEN —"}
+          {onDark ? "KENYA" : "— KENYA —"}
         </span>
         <span
           className={`mt-1.5 tracking-[0.14em] ${
             onDark ? "text-[10px] text-[#dcd6c6]" : "text-[10px] text-forest sm:text-[11px]"
           }`}
         >
-          • PURE VEG, PURE LOVE •
+          • KILIMANI, NAIROBI •
         </span>
       </span>
     </Link>

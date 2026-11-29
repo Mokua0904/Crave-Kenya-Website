@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { BookOpen, CalendarCheck, ChefHat, ConciergeBell, Heart, Leaf } from "lucide-react";
+import { BookOpen, CalendarCheck, ShoppingBag, Star, MapPin, UtensilsCrossed, Heart } from "lucide-react";
 import { Button, buttonClassName, Ornament } from "./ui";
 import ReserveButton from "./reservation/ReserveButton";
 
 const features = [
-  { icon: Leaf, label: ["100% Pure", "Vegetarian"] },
-  { icon: ConciergeBell, label: ["Hygienic &", "High Quality"] },
-  { icon: ChefHat, label: ["Expert", "Chefs"] },
-  { icon: Heart, label: ["Made with", "Love"] },
+  { icon: Star, label: ["4.8 Stars", "2,584 Reviews"] },
+  { icon: MapPin, label: ["Kilimani", "Zarafa Towers"] },
+  { icon: UtensilsCrossed, label: ["Dine-in &", "Delivery"] },
+  { icon: Heart, label: ["Calm &", "Relaxing Vibe"] },
 ];
 
 export default function Hero() {
@@ -18,23 +18,36 @@ export default function Hero() {
     >
       <div className="flex flex-col gap-7 pt-6 pb-12 lg:pt-10">
         <h1 className="font-serif text-[clamp(2.5rem,5vw,3.65rem)] leading-[1.12] text-forest">
-          Authentic Flavors.
+          Good Food.
           <br />
-          <span className="text-clay">Memorable Moments.</span>
+          <span className="text-clay">Great Vibes.</span>
         </h1>
         <Ornament className="text-gold" />
         <p className="max-w-[500px] text-base leading-[1.8] text-[#3a3a3a]">
-          At Kundeep Kitchen, we serve delicious pure vegetarian dishes crafted with love,
-          tradition and the finest ingredients.
+          Experience the calm, relaxing atmosphere of Crave Kenya. From our famous Beef BBQ Sandwich 
+          to refreshing Passion Mojitos, join us in Kilimani for an unforgettable meal. 
+          Rated 4.8 stars by over 2,500 happy guests.
         </p>
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap gap-4">
           <ReserveButton className={buttonClassName("solid", "text-[15px]")}>
             <CalendarCheck size={17} aria-hidden="true" />
             Reserve a Table
           </ReserveButton>
+          
+          {/* Direct Online Ordering Button - Solves the Commission Problem! */}
+          <a
+            href="https://oddmenu.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClassName("solid", "text-[15px] bg-clay hover:bg-clay/90 shadow-md text-white")}
+          >
+            <ShoppingBag size={17} aria-hidden="true" />
+            Order Online
+          </a>
+
           <Button href="/menu" variant="outline" className="text-[15px]">
             <BookOpen size={17} className="text-clay" aria-hidden="true" />
-            Explore Menu
+            View Menu
           </Button>
         </div>
 
@@ -42,11 +55,11 @@ export default function Hero() {
           {features.map(({ icon: Icon, label }, i) => (
             <li
               key={label.join(" ")}
-              className={`flex flex-col items-center gap-2.5 px-6 text-center text-[13px] leading-normal font-medium first:pl-0 ${
+              className={`flex flex-col items-center gap-2.5 px-4 text-center text-[13px] leading-normal font-medium first:pl-0 ${
                 i < features.length - 1 ? "sm:border-r sm:border-[#e3dacb]" : ""
               }`}
             >
-              <Icon size={38} strokeWidth={1.2} className="text-forest" aria-hidden="true" />
+              <Icon size={34} strokeWidth={1.5} className="text-forest" aria-hidden="true" />
               <span>
                 {label[0]}
                 <br />
@@ -64,8 +77,8 @@ export default function Hero() {
           className="absolute bottom-[4%] left-1/2 h-[12%] w-[78%] -translate-x-1/2 rounded-[50%] bg-forest/25 blur-2xl lg:bottom-[6%]"
         />
         <Image
-          src="/images/hero-dish.webp"
-          alt="Creamy curry garnished with almonds and herbs in a handi with brass handles"
+          src="/images/hero-dish.jpg" // Make sure to replace this image file with a Crave photo later!
+          alt="Delicious food served at Crave Kenya"
           width={1240}
           height={877}
           preload

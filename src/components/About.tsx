@@ -11,7 +11,7 @@ export default function About() {
     >
       <Image
         src="/images/about-interior.jpg"
-        alt="Kundeep Kitchen dining room"
+        alt="Crave Kenya dining area and balcony seating"
         width={1100}
         height={860}
         sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
@@ -21,13 +21,14 @@ export default function About() {
       <div className="flex flex-col gap-4.5">
         <SectionLabel align="start">About Us</SectionLabel>
         <h2 className="font-serif text-[clamp(2rem,3.5vw,2.4rem)] leading-[1.2] text-forest">
-          Where Tradition
+          A Calm Escape
           <br />
-          Meets Taste
+          in Kilimani
         </h2>
         <p className="text-sm leading-[1.85] text-[#3a3a3a]">
-          Kundeep Kitchen is a pure vegetarian restaurant committed to serving authentic North
-          Indian cuisine with exceptional taste and warm hospitality.
+          Crave Kenya is your go-to destination for an exceptional dining experience. 
+          Whether you're joining us on the balcony for a relaxing evening, enjoying our 
+          signature cocktails, or grabbing a quick bite, we promise delicious food and warm hospitality.
         </p>
         <ul className="flex flex-col gap-3.5 text-sm">
           {aboutPoints.map((point) => (
@@ -38,7 +39,7 @@ export default function About() {
           ))}
         </ul>
         <Button href="#about" variant="outline" className="mt-2 self-start px-5 py-3">
-          Know More About Us
+          Learn More About Us
           <ArrowRight size={15} aria-hidden="true" />
         </Button>
       </div>

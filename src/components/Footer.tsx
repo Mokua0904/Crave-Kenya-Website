@@ -9,12 +9,12 @@ import NewsletterForm from "./NewsletterForm";
 const socials = [
   {
     label: "Facebook",
-    href: "#",
+    href: "#", // Add Crave Kenya Facebook link here later
     icon: <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" fill="currentColor" />,
   },
   {
     label: "Instagram",
-    href: "#",
+    href: "#", // Add Crave Kenya Instagram link here later
     icon: (
       <g fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -24,13 +24,13 @@ const socials = [
     ),
   },
   {
-    label: "Google",
-    href: "#",
+    label: "Google Maps",
+    href: "https://maps.google.com/?q=Crave+Kenya+Kilimani+Nairobi", // Direct link to location
     icon: <path d="M20 12h-8M19.5 8A8 8 0 1 0 20 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/916280347210",
+    href: "https://wa.me/254756600600?text=Hi%20Crave%20Kenya!",
     icon: (
       <g>
         <path d="M3 21l1.7-4.6A9 9 0 1 1 8 19.6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
@@ -40,8 +40,8 @@ const socials = [
   },
 ];
 
-// The footer lists the same seven categories as the design.
-const footerMenuIds = ["starters", "main-course", "thali", "biryani", "breads", "desserts", "beverages"];
+// Updated to match the Crave Kenya menu categories we built earlier
+const footerMenuIds = ["mains", "starters", "shakes", "desserts"];
 const footerMenu = menu.filter((c) => footerMenuIds.includes(c.id));
 
 const headingClass = "mb-3.5 text-[15px] font-medium text-white";
@@ -54,13 +54,15 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <Logo variant="dark" />
           <p className="text-[13px] leading-[1.8] text-[#dcd6c6]">
-            Delicious pure vegetarian food made with love and the finest ingredients.
+            Experience the best seafood, steaks, and signature cocktails in Kilimani. Dine-in, pickup, or order directly for delivery.
           </p>
           <ul className="flex gap-1">
             {socials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   className="flex size-11 items-center justify-center rounded-full transition-colors hover:text-gold-light"
                 >
@@ -101,22 +103,32 @@ export default function Footer() {
 
         <address className="flex flex-col gap-2 text-[13px] leading-[1.7] not-italic">
           <h2 className="text-[15px] font-medium text-white">Contact Us</h2>
-          <p className="flex gap-3">
+          
+          {/* Clickable Google Maps Link for Address */}
+          <a 
+            href="https://maps.google.com/?q=Crave+Kenya+Kilimani+Nairobi" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex gap-3 hover:text-gold-light"
+          >
             <MapPin size={16} className="mt-1 shrink-0 text-gold-light" aria-hidden="true" />
             <span>
               {contact.addressLines[0]}
               <br />
               {contact.addressLines[1]}
             </span>
-          </p>
+          </a>
+
           <a href={contact.phoneHref} className="flex min-h-10 items-center gap-3 hover:text-gold-light">
             <Phone size={16} className="text-gold-light" aria-hidden="true" />
             {contact.phoneDisplay}
           </a>
+          
           <a href={`mailto:${contact.email}`} className="flex min-h-10 items-center gap-3 break-all hover:text-gold-light">
             <Mail size={16} className="text-gold-light" aria-hidden="true" />
             {contact.email}
           </a>
+          
           <p className="flex items-center gap-3">
             <Clock size={16} className="text-gold-light" aria-hidden="true" />
             {contact.hours}
@@ -124,9 +136,9 @@ export default function Footer() {
         </address>
 
         <div className="flex flex-col gap-3.5">
-          <h2 className="text-[15px] font-medium text-white">Follow Us</h2>
+          <h2 className="text-[15px] font-medium text-white">Newsletter</h2>
           <p className="text-[13px] leading-[1.7] text-[#dcd6c6]">
-            Stay updated with our latest offers and specials.
+            Stay updated with our latest offers and events.
           </p>
           <NewsletterForm />
         </div>
@@ -134,7 +146,7 @@ export default function Footer() {
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-14">
         <div className="flex flex-wrap justify-between gap-4 border-t border-[#3a4e2e] py-2 text-xs text-[#dcd6c6] items-center">
-          <p>© {new Date().getFullYear()} Kundeep Kitchen. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Crave Kenya - Kilimani. All Rights Reserved.</p>
           <p className="flex items-center gap-4.5">
             <Link href="#" className="inline-flex min-h-10 items-center hover:text-gold-light">
               Privacy Policy

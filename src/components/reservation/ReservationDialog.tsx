@@ -7,13 +7,13 @@ import { buttonClassName, Ornament } from "../ui";
 
 export type ReservationDialogHandle = { open: () => void };
 
-// Kitchen is open 11:00 AM – 11:00 PM, so the last seating is 10:30 PM.
-const timeSlots = Array.from({ length: 24 }, (_, i) => {
-  const minutes = 11 * 60 + i * 30;
-  const h24 = Math.floor(minutes / 60);
+// Crave Kenya closes at 1:00 AM, so we generate slots from 11:00 AM to 12:30 AM.
+const timeSlots = Array.from({ length: 28 }, (_, i) => {
+  const minutes = 11 * 60 + i * 30; // Starts at 11:00 AM
+  const h24 = Math.floor(minutes / 60) % 24;
   const m = minutes % 60;
   const h12 = ((h24 + 11) % 12) + 1;
-  return `${h12}:${m.toString().padStart(2, "0")} ${h24 < 12 ? "AM" : "PM"}`;
+  return `${h12}:${m.toString().padStart(2, "0")} ${h24 < 12 || h24 === 24 ? "AM" : "PM"}`;
 });
 
 const guestOptions = [...Array.from({ length: 10 }, (_, i) => `${i + 1}`), "More than 10"];
@@ -26,7 +26,8 @@ function todayISO() {
 }
 
 function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", {
+  // Changed to Kenyan English locale
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-KE", {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -46,7 +47,7 @@ type Booking = {
 
 function whatsappLink(b: Booking) {
   const lines = [
-    "Hello Kundeep Kitchen, I'd like to reserve a table.",
+    "Hello Crave Kenya, I'd like to reserve a table.",
     "",
     `Name: ${b.name}`,
     `Phone: ${b.phone}`,
@@ -92,7 +93,6 @@ export default function ReservationDialog({ ref }: { ref?: Ref<ReservationDialog
     <dialog
       ref={dialogRef}
       aria-labelledby="reservation-title"
-      // Clicking the dimmed backdrop (the dialog element itself) closes it.
       onClick={(e) => e.target === e.currentTarget && close()}
       className="m-auto w-[min(560px,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-cream p-0 text-ink shadow-2xl backdrop:bg-[#1f3115]/60 backdrop:backdrop-blur-sm open:animate-[reserve-in_220ms_ease-out]"
     >
@@ -175,10 +175,10 @@ export default function ReservationDialog({ ref }: { ref?: Ref<ReservationDialog
                   required
                   autoComplete="tel"
                   inputMode="tel"
-                  // Browsers compile `pattern` with the regex `v` flag, so a bare `-` in a class must be escaped.
-                  pattern="(\+91[\s\-]?)?[6-9]\d{4}[\s\-]?\d{5}"
-                  title="Enter a 10-digit Indian mobile number"
-                  placeholder="98765 43210"
+                  // Kenyan phone validation (e.g., 0756 600600 or +254756600600)
+                  pattern="^(?:\+254|0)\s?[17]\d{2}\s?\d{3}\s?\d{3}$"
+                  title="Enter a valid Kenyan mobile number (e.g., 0756 600600)"
+                  placeholder="0756 600600"
                   className={fieldClass}
                 />
               </div>
@@ -235,7 +235,7 @@ export default function ReservationDialog({ ref }: { ref?: Ref<ReservationDialog
                   name="notes"
                   rows={3}
                   maxLength={300}
-                  placeholder="High chair, window seat, Jain food…"
+                  placeholder="Balcony seating, high chair, birthday cake..."
                   className={`${fieldClass} resize-none`}
                 />
               </div>

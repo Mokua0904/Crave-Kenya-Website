@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Images } from "lucide-react";
 import { galleryImages } from "@/data/site";
-import { Button, SectionLabel } from "./ui";
+// Import buttonClassName
+import { buttonClassName, SectionLabel } from "./ui";
 
 // Mosaic so 5 photos never leave an empty cell:
 // phones 1 wide + 2×2 · tablets 2 + 3 (on a 6-column grid) · desktop 5 in a row.
@@ -19,7 +20,7 @@ export default function Gallery() {
       id="gallery"
       className="mx-auto flex w-full max-w-7xl flex-col items-center gap-6 px-4 pt-6 pb-10 sm:px-8 lg:px-10"
     >
-      <SectionLabel>Warm Ambiance, Great Experience</SectionLabel>
+      <SectionLabel>A Calm & Relaxing Vibe</SectionLabel>
       <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-3.5 lg:grid-cols-5">
         {galleryImages.map((img, i) => (
           <li key={img.src} className={`overflow-hidden rounded-lg ${tileClasses[i] ?? "aspect-square"}`}>
@@ -34,10 +35,17 @@ export default function Gallery() {
           </li>
         ))}
       </ul>
-      <Button href="#gallery" className="py-3">
+      
+      {/* THE FIX: Using buttonClassName on the <a> tag instead of the <Button> component */}
+      <a 
+        href="https://maps.google.com/?q=Crave+Kenya+Kilimani+Nairobi" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className={buttonClassName("solid", "py-3")}
+      >
         <Images size={16} aria-hidden="true" />
-        View Gallery
-      </Button>
+        See More Photos on Google Maps
+      </a>
     </section>
   );
 }
